@@ -13,7 +13,6 @@ import Image from 'next/image';
 import { createPublicClient, http, isAddress } from 'viem';
 import { mainnet } from 'viem/chains';
 import { normalize } from 'viem/ens';
-import logo from '@/app/assets/logo-splitchain.png';
 
 // Helper function to get block explorer URL
 function getExplorerUrl(txHash: string, chainId?: number): string | null {
@@ -341,7 +340,7 @@ export default function GroupDashboardPage() {
     }
 
     const userAddress = (user as any)?.wallet?.address;
-    const groupName = sessionId.replace('splitchain-', '').replace('-v1', '');
+    const groupName = sessionId.replace('omnisplit-', '').replace('-v1', '');
     const simplifiedDebts = balances.length > 0 ? simplifyDebts(
         balances.reduce((acc, b) => ({ ...acc, [b.address]: b.netAmount }), {})
     ) : [];
@@ -367,8 +366,11 @@ export default function GroupDashboardPage() {
             <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-md bg-black/20">
                 <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2 group transition-transform hover:scale-105">
-                        <div className="w-24 h-16 relative">
-                            <Image src={logo} alt="SplitChain" fill className="object-contain" />
+                        <div className="flex items-center gap-2">
+                            <div className="w-10 h-10 relative">
+                                <Image src="/logoWithoutName-omnisplit.png" alt="OmniSplit" fill className="object-contain" />
+                            </div>
+                            <span className="text-white font-bold text-lg tracking-tight">OmniSplit</span>
                         </div>
                     </Link>
                     <div className="flex items-center gap-3">

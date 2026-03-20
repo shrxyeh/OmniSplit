@@ -50,11 +50,11 @@ const localStorageFallback = {
             } else {
                 groups.push(group);
             }
-            localStorage.setItem('splitchain_groups', JSON.stringify(groups));
+            localStorage.setItem('omnisplit_groups', JSON.stringify(groups));
             console.log('💾 Saved group to localStorage:', group.id);
 
             // Dispatch custom event for same-tab updates
-            window.dispatchEvent(new CustomEvent('splitchain-update', {
+            window.dispatchEvent(new CustomEvent('omnisplit-update', {
                 detail: { groupId: group.id }
             }));
         } catch (error) {
@@ -74,7 +74,7 @@ const localStorageFallback = {
 
     getAllGroups(): GroupSession[] {
         try {
-            const data = localStorage.getItem('splitchain_groups');
+            const data = localStorage.getItem('omnisplit_groups');
             return data ? JSON.parse(data) : [];
         } catch (error) {
             return [];
@@ -218,7 +218,7 @@ export const firebaseService = {
 
             // Listen for storage events (cross-tab sync)
             const handleStorageChange = (e: StorageEvent) => {
-                if (e.key === 'splitchain_groups' && e.newValue) {
+                if (e.key === 'omnisplit_groups' && e.newValue) {
                     console.log('🔔 localStorage changed (cross-tab), reloading group:', sessionId);
                     const group = localStorageFallback.getGroup(sessionId);
                     if (group) {
@@ -239,12 +239,12 @@ export const firebaseService = {
             }) as EventListener;
 
             window.addEventListener('storage', handleStorageChange);
-            window.addEventListener('splitchain-update', handleCustomUpdate);
+            window.addEventListener('omnisplit-update', handleCustomUpdate);
 
             // Return cleanup function
             return () => {
                 window.removeEventListener('storage', handleStorageChange);
-                window.removeEventListener('splitchain-update', handleCustomUpdate);
+                window.removeEventListener('omnisplit-update', handleCustomUpdate);
                 console.log('🔇 Unsubscribed from localStorage events:', sessionId);
             };
         }

@@ -69,7 +69,7 @@ class LifiService {
 
                 createConfig({
                     apiKey: this.config.apiKey,
-                    integrator: 'SplitChain',
+                    integrator: 'OmniSplit',
                     providers,
                 });
                 this.initialized = true;

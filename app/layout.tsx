@@ -9,12 +9,12 @@ const comfortaa = Comfortaa({
 });
 
 export const metadata: Metadata = {
-  title: "SplitChain - Multi-Chain Expense Splitting",
+  title: "OmniSplit - Multi-Chain Expense Splitting",
   description: "Split expenses seamlessly across multiple blockchains with instant off-chain sync and cross-chain settlements",
   keywords: ["DeFi", "expense splitting", "cross-chain", "Yellow Network", "LI.FI", "ENS"],
-  authors: [{ name: "SplitChain Team" }],
+  authors: [{ name: "OmniSplit" }],
   openGraph: {
-    title: "SplitChain - Multi-Chain Expense Splitting",
+    title: "OmniSplit - Multi-Chain Expense Splitting",
     description: "Split expenses seamlessly across multiple blockchains",
     type: "website",
   },

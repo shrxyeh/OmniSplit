@@ -154,7 +154,7 @@ class YellowNetworkService {
 
             // Create app definition for expense splitting
             const appDefinition: AppDefinition = {
-                protocol: `splitchain-${groupName}-v1`,
+                protocol: `omnisplit-${groupName}-v1`,
                 participants: [creator, ...participants],
                 weights: new Array(participants.length + 1).fill(100 / (participants.length + 1)),
                 quorum: 100, // All participants must agree

@@ -5,7 +5,7 @@
 
 import { GroupSession } from '@/types';
 
-const STORAGE_KEY = 'splitchain_groups';
+const STORAGE_KEY = 'omnisplit_groups';
 
 export const sharedState = {
     /**

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePrivy } from "@privy-io/react-auth";
-import logo from "@/app/assets/logo-splitchain.png";
 import Features from "@/components/ui/Features";
 
 export default function Home() {
@@ -35,8 +34,11 @@ export default function Home() {
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-md bg-black/20">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group transition-transform hover:scale-105">
-            <div className="w-24 h-16 relative">
-              <Image src={logo} alt="SplitChain" fill className="object-contain" />
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 relative">
+                <Image src="/logoWithoutName-omnisplit.png" alt="OmniSplit" fill className="object-contain" />
+              </div>
+              <span className="text-white font-bold text-lg tracking-tight">OmniSplit</span>
             </div>
           </Link>
 
@@ -97,7 +99,7 @@ export default function Home() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
             </span>
-            Built for HackMoney 2026
+            Cross-chain expense splitting
           </div>
 
           <h1 className="text-6xl md:text-7xl font-black tracking-tighter mb-8  animate-reveal-delayed">
@@ -152,7 +154,7 @@ export default function Home() {
 
       <footer className="border-t border-white/5 py-12 relative z-10 bg-black/50 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-gray-500 text-sm">© 2026 SplitChain. Built for HackMoney.</p>
+          <p className="text-gray-500 text-sm">© 2026 OmniSplit.</p>
           <div className="flex gap-8 text-gray-500 text-sm">
             <span className="hover:text-white transition-colors cursor-pointer">Documentation</span>
             <span className="hover:text-white transition-colors cursor-pointer">Security</span>

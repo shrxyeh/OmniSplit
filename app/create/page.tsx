@@ -10,7 +10,6 @@ import { firebaseService } from '@/lib/firebase/database';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChainSelector } from '@/components/ui/ChainSelector';
-import logo from '@/app/assets/logo-splitchain.png';
 
 export default function CreateGroupPage() {
     const router = useRouter();
@@ -188,8 +187,11 @@ export default function CreateGroupPage() {
             <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-md bg-black/20">
                 <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2 group transition-transform hover:scale-105">
-                        <div className="w-24 h-16 relative">
-                            <Image src={logo} alt="SplitChain" fill className="object-contain" />
+                        <div className="flex items-center gap-2">
+                            <div className="w-10 h-10 relative">
+                                <Image src="/logoWithoutName-omnisplit.png" alt="OmniSplit" fill className="object-contain" />
+                            </div>
+                            <span className="text-white font-bold text-lg tracking-tight">OmniSplit</span>
                         </div>
                     </Link>
                     <div className="flex items-center gap-3">

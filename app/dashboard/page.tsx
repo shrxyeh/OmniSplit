@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { usePrivy } from '@privy-io/react-auth';
 import { firebaseService } from '@/lib/firebase/database';
 import { GroupSession } from '@/types';
-import logo from '@/app/assets/logo-splitchain.png';
 
 // Helper to calculate user balance
 function calculateBalance(group: GroupSession, userAddress: string): number {
@@ -170,8 +169,11 @@ export default function DashboardPage() {
             <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-md bg-black/20">
                 <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2 group transition-transform hover:scale-105">
-                        <div className="w-24 h-16 relative">
-                            <Image src={logo} alt="SplitChain" fill className="object-contain" />
+                        <div className="flex items-center gap-2">
+                            <div className="w-10 h-10 relative">
+                                <Image src="/logoWithoutName-omnisplit.png" alt="OmniSplit" fill className="object-contain" />
+                            </div>
+                            <span className="text-white font-bold text-lg tracking-tight">OmniSplit</span>
                         </div>
                     </Link>
                     <div className="flex items-center gap-3">
@@ -368,7 +370,7 @@ export default function DashboardPage() {
 
             <footer className="relative z-10 border-t border-white/5 py-10 bg-black/30 backdrop-blur-xl">
                 <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-gray-600 text-xs">&copy; 2026 SplitChain. Built for HackMoney.</p>
+                    <p className="text-gray-600 text-xs">&copy; 2026 OmniSplit.</p>
                     <div className="flex gap-8 text-gray-600 text-xs">
                         <span className="hover:text-white transition-colors cursor-pointer">Documentation</span>
                         <span className="hover:text-white transition-colors cursor-pointer">Security</span>

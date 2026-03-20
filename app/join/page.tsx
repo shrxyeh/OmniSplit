@@ -10,7 +10,6 @@ import { firebaseService } from '@/lib/firebase/database';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChainSelector } from '@/components/ui/ChainSelector';
-import logo from '@/app/assets/logo-splitchain.png';
 
 export default function JoinGroupPage() {
     const router = useRouter();
@@ -26,7 +25,7 @@ export default function JoinGroupPage() {
         setSessionId(value);
 
         // Try to extract creator address and resolve ENS
-        // Session ID format: splitchain-{groupName}-v1
+        // Session ID format: omnisplit-{groupName}-v1
         // For demo, we'll just show the session ID
     };
 
@@ -200,8 +199,11 @@ export default function JoinGroupPage() {
             <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-md bg-black/20">
                 <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2 group transition-transform hover:scale-105">
-                        <div className="w-24 h-16 relative">
-                            <Image src={logo} alt="SplitChain" fill className="object-contain" />
+                        <div className="flex items-center gap-2">
+                            <div className="w-10 h-10 relative">
+                                <Image src="/logoWithoutName-omnisplit.png" alt="OmniSplit" fill className="object-contain" />
+                            </div>
+                            <span className="text-white font-bold text-lg tracking-tight">OmniSplit</span>
                         </div>
                     </Link>
                     <div className="flex items-center gap-3">
@@ -257,7 +259,7 @@ export default function JoinGroupPage() {
                             type="text"
                             value={sessionId}
                             onChange={(e) => handleSessionIdChange(e.target.value)}
-                            placeholder="splitchain-dinner-v1"
+                            placeholder="omnisplit-dinner-v1"
                             required
                             className="w-full px-5 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-[#822ca7]/50 focus:ring-1 focus:ring-[#822ca7]/30 transition-all duration-300 font-mono text-sm"
                         />
